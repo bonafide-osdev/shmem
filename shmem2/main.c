@@ -15,14 +15,18 @@ void entry(void) {
 		struct shared * shared = virt_alloc(sizeof(struct shared));
 
 		while(1) {
-			// Receive the IPC. We don't care about the code or who it's from
-			receive_ipc(NULL, NULL, NULL, 0, shared, sizeof(struct shared));
+			// Receive the IPC. We don't care about the code
+			thread_num sender;
+			receive_ipc(&sender, NULL, NULL, 0, shared, sizeof(struct shared));
 
 			// Now grab the lock
 			grab_lock(&shared->lock);
-			if (shared->i % 100 == 0)
+			if (shared->i % 1000 == 0)
 				print("shmem2: %d\n", shared->i);			
 			release_lock(&shared->lock);
+
+			// Send a response
+			send_ipc(sender, 0, NULL, 0, NULL, 0);
 		}
 
 		virt_free(shared, sizeof(struct shared));

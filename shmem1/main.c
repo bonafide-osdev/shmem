@@ -37,6 +37,9 @@ void entry(void) {
 			shared->i ++;
 			release_lock(&shared->lock);
 			send_ipc(shmem2, 0, NULL, 0, shared, sizeof(struct shared));
+
+			// Wait for a response (so we only update the shmem once shmem2 has it)
+			receive_ipc(NULL, NULL, NULL, 0, NULL, 0);
 		}
 
 		// Not that we'll ever reach here, but...
