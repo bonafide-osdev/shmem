@@ -29,7 +29,7 @@ void entry(void) {
 
 		do {
 			shmem2 = find_ipc_name("shmem2");
-			i_give_up();
+			yield();
 		} while (shmem2.pid == INVALID_PID);
 
 		while(1) {
