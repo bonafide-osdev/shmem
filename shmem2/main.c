@@ -22,7 +22,7 @@ void entry(void) {
 			// Now grab the lock
 			grab_lock(&shared->lock);
 			if (shared->i % 1000 == 0)
-				print("shmem2: %d\n", shared->i);			
+				printf("shmem2: %d\n", shared->i);			
 			release_lock(&shared->lock);
 
 			// Send a response
